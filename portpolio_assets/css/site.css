@@ -1,0 +1,426 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --page: #fdfdfb;
+  --ledger: #edf3ea;
+  --rule: #b5c7b3;
+  --text: #17201a;
+  --secondary: #536057;
+  --underline: #b36b00;
+
+  /* Amber marks a value that a person changed. Use it for nothing else. */
+  --edit: #ffb74d;
+  --edit-text: #17201a;
+
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #121714;
+    --ledger: #1a221d;
+    --rule: #3b4a3f;
+    --text: #eaf0ea;
+    --secondary: #a3b0a6;
+    --underline: #ffb74d;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font: 400 1.125rem/1.556 var(--serif);
+}
+
+.page {
+  max-width: 65rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Links */
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--underline);
+  outline-offset: 3px;
+}
+
+.nav,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--sans);
+}
+
+.nav a,
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.375rem;
+}
+
+/* Line the first word up with the text below it. */
+.nav a:first-child,
+.links a:first-child:not(.button) {
+  margin-left: -0.375rem;
+}
+
+.nav {
+  column-gap: 0.75rem;
+  padding-top: 0.5rem;
+  font-size: 1rem;
+}
+
+.nav a {
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 2px;
+}
+
+.links {
+  gap: 0.25rem 0.375rem;
+  font-size: 1.0625rem;
+}
+
+.links .button {
+  padding: 0 1rem;
+  border-radius: 3px;
+  background: var(--text);
+  color: var(--page);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.links .button:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+/* Type */
+
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 54rem;
+  margin: clamp(1rem, 5vw, 4.5rem) 0 1rem;
+  font-size: clamp(1.875rem, 1.1875rem + 3vw, 3.125rem);
+  line-height: 1.17;
+}
+
+h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.6875rem, 1.3125rem + 1.5vw, 2.25rem);
+  line-height: 1.22;
+}
+
+h3 {
+  margin: 2rem 0 0.25rem;
+  font: 600 1.125rem/1.45 var(--sans);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 1.25rem;
+}
+
+.role {
+  margin-bottom: 1rem;
+  color: var(--secondary);
+  font: 400 1.0625rem/1.45 var(--sans);
+}
+
+.role + p {
+  max-width: 40rem;
+  margin-top: 0;
+}
+
+#hero .links {
+  margin-top: 1.25rem;
+}
+
+/* Links to the old page used these anchors. */
+#main-content,
+#hero {
+  scroll-margin-top: 5rem;
+}
+
+/* Sections: employer and dates sit in the left margin on wide screens */
+
+.story {
+  margin-top: 5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.margin-note {
+  margin-bottom: 0.5rem;
+  color: var(--secondary);
+  font: 400 0.9375rem/1.47 var(--sans);
+}
+
+.prose > * {
+  max-width: 40rem;
+}
+
+.prose > .ledger {
+  max-width: none;
+}
+
+blockquote {
+  margin-top: 1.75rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--rule);
+}
+
+blockquote footer {
+  margin-top: 0.5rem;
+  color: var(--secondary);
+  font: 400 0.9375rem/1.47 var(--sans);
+}
+
+.email {
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+
+.email a {
+  display: inline-block;
+  padding: 0.3rem 0;
+}
+
+#contact {
+  margin-bottom: 5rem;
+}
+
+#contact .links {
+  margin-top: 0.75rem;
+}
+
+/* The ledger */
+
+.ledger {
+  margin: 2rem 0;
+  padding: 1.25rem 1rem 1rem;
+  background: var(--ledger);
+  font-family: var(--sans);
+}
+
+.ledger table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.125rem;
+  line-height: 1.34;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ledger th,
+.ledger td {
+  padding: 0.75rem 0.5rem 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ledger th,
+.ledger small,
+.ledger figcaption {
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.34;
+}
+
+.ledger thead > tr > * {
+  padding-top: 0;
+}
+
+.ledger tr > :first-child {
+  width: 36%;
+}
+
+.ledger th b {
+  display: block;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ledger del {
+  margin-right: 0.5em;
+  color: var(--secondary);
+}
+
+.ledger ins {
+  display: inline-block;
+  background: var(--edit);
+  box-shadow: 0 0 0 0.2em var(--edit);
+  color: var(--edit-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* A double rule under the last row is how a bookkeeper marks a final total. */
+.ledger tfoot > tr > * {
+  border-top: 1px solid var(--text);
+  border-bottom: 4px double var(--text);
+}
+
+.ledger tfoot td {
+  font-weight: 600;
+}
+
+.ledger small {
+  display: block;
+}
+
+.ledger figcaption {
+  margin-top: 0.875rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* On phones the new value wraps under the old one and needs room. */
+@media (max-width: 40em) {
+  .ledger ins {
+    margin-top: 0.4em;
+  }
+}
+
+@media (min-width: 56.25em) {
+  body {
+    font-size: 1.1875rem;
+    line-height: 1.63;
+  }
+
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .role {
+    margin-bottom: 1.25rem;
+    font-size: 1.1875rem;
+  }
+
+  #hero .links {
+    margin-top: 2rem;
+  }
+
+  .links {
+    column-gap: 0.75rem;
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    margin-top: 8.5rem;
+    scroll-margin-top: 3rem;
+  }
+
+  .margin-note {
+    padding: 0.875rem 1.5rem 0 0;
+  }
+
+  .ledger {
+    margin: 2.5rem 0;
+    padding: 2rem 2.5rem 1.5rem;
+  }
+
+  .ledger table {
+    font-size: 1.5rem;
+  }
+
+  .ledger th,
+  .ledger td {
+    padding: 1rem 1rem 1rem 0;
+  }
+
+  .ledger th b {
+    font-size: 1.125rem;
+  }
+}
+
+@media print {
+  :root {
+    --page: #fff;
+    --ledger: #fff;
+    --rule: #999;
+    --text: #000;
+    --secondary: #444;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .story {
+    margin-top: 2rem;
+  }
+
+  .ledger,
+  blockquote {
+    break-inside: avoid;
+  }
+}
